@@ -1,0 +1,123 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Log in with your My SEAT MÓ account. Your scooter must already be linked in the app. Then add the Android app file ([how to get it]({guide})) or paste the app token.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "app_file": "Android app file (APK)",
+          "app_token": "App token"
+        },
+        "data_description": {
+          "app_file": "Home Assistant reads the app token from this file, then deletes the file.",
+          "app_token": "Only needed if you don't upload the app file."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "My SEAT MÓ rejected the login for {email}. If the app token has changed, upload a newer Android app file ([how to get it]({guide})).",
+        "data": {
+          "password": "Password",
+          "app_file": "Android app file (APK)",
+          "app_token": "App token"
+        },
+        "data_description": {
+          "app_file": "Only needed if the app token has changed. Replaces the token below."
+        }
+      }
+    },
+    "error": {
+      "wrong_credentials": "My SEAT MÓ rejected the email or password. Check that they work in the app. (MO-11: {details})",
+      "password_expired": "Your My SEAT MÓ password has expired. Set a new one in the app, then enter it here. (MO-12: {details})",
+      "account_not_confirmed": "Your My SEAT MÓ account isn't confirmed yet. Finish the registration in the app first. (MO-13: {details})",
+      "too_many_attempts": "My SEAT MÓ blocked the login after too many attempts. Wait a while before you try again. (MO-14: {details})",
+      "app_token_rejected": "My SEAT MÓ rejected the app token. Upload the file of the latest Android app. (MO-15: {details})",
+      "app_version_blocked": "My SEAT MÓ no longer accepts the app version this integration uses. Check for an update of the integration. (MO-16: {details})",
+      "login_rejected": "My SEAT MÓ rejected the login for a reason this integration doesn't know. Check that you can log in to the app. (MO-17: {details})",
+      "session_rejected": "The login worked, but My SEAT MÓ then refused access. Log in again. (MO-18: {details})",
+      "no_scooter": "No scooter is linked to this account. Link it in the My SEAT MÓ app first. (MO-21: {details})",
+      "cannot_connect": "Could not reach the SEAT server. Check your internet connection. (MO-31: {details})",
+      "timeout": "The SEAT server didn't answer in time. Try again later. (MO-32: {details})",
+      "server_error": "The SEAT server has a problem. Try again later. (MO-33: {details})",
+      "unexpected_response": "The SEAT server sent an answer this integration doesn't understand. SEAT may have changed something. (MO-34: {details})",
+      "rate_limited": "The SEAT server received too many requests. Wait a while before you try again. (MO-35: {details})",
+      "request_refused": "The SEAT server refused the request. (MO-36: {details})",
+      "app_file_unreadable": "This file can't be read. Upload the My SEAT MÓ app as an APK or ZIP. (MO-41)",
+      "app_file_without_token": "This file has no app token. Upload the My SEAT MÓ app, or base.apk if the app is split into several files. (MO-42)",
+      "app_file_missing": "The uploaded file is no longer available. Select it again. (MO-43)",
+      "token_required": "Upload the My SEAT MÓ app file or paste the app token. (MO-44)"
+    },
+    "abort": {
+      "already_configured": "This scooter is already set up.",
+      "reauth_successful": "Login updated.",
+      "wrong_scooter": "This account has a different scooter linked."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "battery_removed": { "name": "Battery removed" },
+      "charging": { "name": "Charging" },
+      "in_use": { "name": "In use" }
+    },
+    "device_tracker": {
+      "location": { "name": "Location" }
+    },
+    "sensor": {
+      "battery": { "name": "Battery" },
+      "co2_saved": { "name": "CO2 saved" },
+      "last_connection": { "name": "Last connection" },
+      "odometer": { "name": "Odometer" },
+      "range": { "name": "Range" },
+      "status": { "name": "Status" },
+      "status_reason": { "name": "Status reason" }
+    }
+  },
+  "exceptions": {
+    "wrong_credentials": {
+      "message": "My SEAT MÓ rejected the email or password. Check that they work in the app. (MO-11: {details})"
+    },
+    "password_expired": {
+      "message": "Your My SEAT MÓ password has expired. Set a new one in the app, then enter it here. (MO-12: {details})"
+    },
+    "account_not_confirmed": {
+      "message": "Your My SEAT MÓ account isn't confirmed yet. Finish the registration in the app first. (MO-13: {details})"
+    },
+    "too_many_attempts": {
+      "message": "My SEAT MÓ blocked the login after too many attempts. Wait a while before you try again. (MO-14: {details})"
+    },
+    "app_token_rejected": {
+      "message": "My SEAT MÓ rejected the app token. Upload the file of the latest Android app. (MO-15: {details})"
+    },
+    "app_version_blocked": {
+      "message": "My SEAT MÓ no longer accepts the app version this integration uses. Check for an update of the integration. (MO-16: {details})"
+    },
+    "login_rejected": {
+      "message": "My SEAT MÓ rejected the login for a reason this integration doesn't know. Check that you can log in to the app. (MO-17: {details})"
+    },
+    "session_rejected": {
+      "message": "The login worked, but My SEAT MÓ then refused access. Log in again. (MO-18: {details})"
+    },
+    "no_scooter": {
+      "message": "No scooter is linked to this account. Link it in the My SEAT MÓ app first. (MO-21: {details})"
+    },
+    "cannot_connect": {
+      "message": "Could not reach the SEAT server. Check your internet connection. (MO-31: {details})"
+    },
+    "timeout": {
+      "message": "The SEAT server didn't answer in time. Try again later. (MO-32: {details})"
+    },
+    "server_error": {
+      "message": "The SEAT server has a problem. Try again later. (MO-33: {details})"
+    },
+    "unexpected_response": {
+      "message": "The SEAT server sent an answer this integration doesn't understand. SEAT may have changed something. (MO-34: {details})"
+    },
+    "rate_limited": {
+      "message": "The SEAT server received too many requests. Wait a while before you try again. (MO-35: {details})"
+    },
+    "request_refused": {
+      "message": "The SEAT server refused the request. (MO-36: {details})"
+    }
+  }
+}

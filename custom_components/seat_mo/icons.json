@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "battery_removed": { "default": "mdi:battery", "state": { "on": "mdi:battery-off-outline" } },
+      "in_use": { "default": "mdi:moped-outline", "state": { "on": "mdi:moped" } }
+    },
+    "device_tracker": {
+      "location": { "default": "mdi:moped" }
+    },
+    "sensor": {
+      "co2_saved": { "default": "mdi:molecule-co2" },
+      "odometer": { "default": "mdi:counter" },
+      "range": { "default": "mdi:map-marker-distance" },
+      "status": { "default": "mdi:information-outline" },
+      "status_reason": { "default": "mdi:information-outline" }
+    }
+  }
+}

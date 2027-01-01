@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version
+        run: test "$(jq -r .version custom_components/seat_mo/manifest.json)" = "${TAG#v}"
+      - name: Build zip
+        working-directory: custom_components/seat_mo
+        run: zip -r "$GITHUB_WORKSPACE/seat_mo.zip" .
+      - name: Attach zip
+        run: gh release upload "$TAG" seat_mo.zip
