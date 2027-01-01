@@ -5,6 +5,8 @@
 
 # SEAT MÓ for Home Assistant
 
+[![ko-fi support](https://img.shields.io/badge/support-me-ff5e5b?style=flat-square&logo=ko-fi)](https://ko-fi.com/flixlix)
+
 Shows the battery, range, location and more of your SEAT MÓ eScooter, using your My SEAT MÓ account.
 
 Unofficial. The API was worked out from the Android app, so SEAT can change or block it at any time. Not affiliated with SEAT. The SEAT MÓ name and logo belong to SEAT.
@@ -106,6 +108,12 @@ To report a problem, [open an issue](https://github.com/flixlix/ha-seat-mo/issue
 
 - Home Assistant stores your password, like any other integration that logs in for you.
 - **Download diagnostics** on the integration gives a copy of the scooter data and the last error, without VIN, plate or location.
+
+## Support
+
+If this integration is useful to you, you can support my work on Ko-fi:
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/flixlix)
 
 ## Development
 
